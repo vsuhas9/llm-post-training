@@ -1,0 +1,47 @@
+[project]
+name = "lora-lab"
+version = "0.1.0"
+description = "LoRA from scratch, plus LoRA/QLoRA supervised fine-tuning for small LLMs on a single T4"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.3",
+    "transformers>=4.56",
+    "peft>=0.13",
+    "accelerate>=0.34",
+    "datasets>=2.20",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# QLoRA needs bitsandbytes and a CUDA GPU (e.g. a Colab/Kaggle T4)
+gpu = ["bitsandbytes>=0.43"]
+
+[project.scripts]
+lora-lab-train = "lora_lab.cli:train_main"
+lora-lab-sweep = "lora_lab.cli:sweep_main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lora_lab"]
+
+[tool.uv]
+python-preference = "managed"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
