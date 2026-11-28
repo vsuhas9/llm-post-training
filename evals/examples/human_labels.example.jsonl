@@ -1,0 +1,2 @@
+{"id": "dev-12", "label": "equivalent", "note": "uses a JOIN instead of IN; same answer"}
+{"id": "dev-40", "label": "not_equivalent", "note": "missing DISTINCT; counts duplicates"}

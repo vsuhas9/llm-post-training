@@ -1,0 +1,2 @@
+{"id": "dev-0", "db_id": "concert_singer", "question": "How many singers do we have?", "gold_sql": "SELECT count(*) FROM singer", "pred_sql": "SELECT COUNT(*) FROM singer"}
+{"id": "dev-1", "db_id": "concert_singer", "question": "What is the total number of singers?", "gold_sql": "SELECT count(*) FROM singer", "response": "```sql\nSELECT count(singer_id) FROM singer;\n```"}

@@ -1,0 +1,30 @@
+[project]
+name = "llm-evals"
+version = "0.1.0"
+description = "Small, tested evaluation toolkit: text-to-SQL execution accuracy, LLM-as-a-judge, judge calibration and run comparison"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# Run a judge locally with Hugging Face transformers (e.g. on a Colab T4)
+hf = ["transformers>=4.56", "torch>=2.2", "accelerate>=0.33"]
+
+[project.scripts]
+llm-evals = "llm_evals.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
