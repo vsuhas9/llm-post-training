@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+# data, models and run outputs never go in git
+data/
+outputs/
+runs/
+checkpoints/
+cache/
+*.safetensors
+*.bin
+*.pt
+wandb/
+.DS_Store
+.vscode/
+.idea/
