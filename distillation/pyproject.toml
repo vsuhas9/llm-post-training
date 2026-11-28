@@ -1,0 +1,45 @@
+[project]
+name = "kd-lab"
+version = "0.1.0"
+description = "Knowledge distillation for small LLMs: KD losses from scratch, sequence-level KD and cached top-k logit-level KD"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.3",
+    "transformers>=4.45",
+    "peft>=0.12",
+    "accelerate>=0.34",
+    "safetensors>=0.4",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+gpu = ["bitsandbytes>=0.43"]
+
+[project.scripts]
+kd-generate = "kd_lab.generate_teacher_data:main"
+kd-cache = "kd_lab.cache_teacher_logits:main"
+kd-train = "kd_lab.train_kd:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kd_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# CPU-only torch for local development and tests. On Colab/Kaggle you `pip install -e .`
+# and the preinstalled CUDA torch is used; uv sources are ignored by pip.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
